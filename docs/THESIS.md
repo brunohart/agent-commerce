@@ -86,7 +86,7 @@ A receipt that only its issuer can read is a better filing system. It matters to
 ## Bringing Jev in
 
 1. **Shadow mode.** I have done the version an outsider can: 234 synthetic payments, scored. The real version sends live payments, acts on none of the answers, and keeps what Jev said next to what later happened.
-2. **Guard before go-live.** A deadline with a fallback to the existing rule, a pinned model version, recalibration against outcomes, and no untrusted text in the state. Without the fallback, a one-in-five outage takes completed agent payments from 83% to 65%. Without recalibration, Jev's underconfidence takes them to 78%.
+2. **Guard before go-live.** A deadline with a fallback to the existing rule, a pinned model version, recalibration against outcomes, and no untrusted text in the state. This repo does not meet the last of those yet: the item description comes from the caller and nothing checks it ([#15](https://github.com/brunohart/agent-commerce/issues/15)). Without the fallback, a one-in-five outage takes completed agent payments from 83% to 65%. Without recalibration, Jev's underconfidence takes them to 78%.
 3. **Start where a wrong answer is cheap.** Small unattended tickets, where a challenge is impossible anyway.
 
 ## What I would want to know from you

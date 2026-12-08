@@ -80,7 +80,7 @@ No rule in the pipeline could have stopped that payment. One Noul did.
 TypeSafe's guidance for building with a System One model is to use code where code will do, ask one narrow question per judgement, and combine the answers in code. The pipeline is built that way, and the split is the main design decision in the repo.
 
 - **Use code when you can.** Signatures, caps, budgets, expiry, idempotency and the ledger are deterministic checks that run before Jev is asked. Nothing a model says can override them.
-- **One snap judgement per question.** Two Nouls, each asking one thing, phrased so a high value means yes. The state holds only facts the gateway derived or verified itself; text written by the agent or merchant is left out ([`src/decision/request.js`](src/decision/request.js)).
+- **One snap judgement per question.** Two Nouls, each asking one thing, phrased so a high value means yes. The state is meant to hold only facts the gateway derived or verified itself, and the agent's free-text note is left out ([`src/decision/request.js`](src/decision/request.js)). The item description is not such a fact. The caller writes it, nothing checks it, and the second Noul turns on it ([#15](https://github.com/brunohart/agent-commerce/issues/15)).
 - **Combine the answers in code.** [`src/gateway/risk.js`](src/gateway/risk.js) turns the two probabilities into approve, challenge or decline by expected value. The ticket, the merchant's margin and the chargeback cost are the gateway's numbers, and they change without the model changing. This is TypeSafe's "routing by probability" pattern with the threshold computed per payment instead of fixed.
 - **Guard the dependency.** Every answer passes a deadline with a fallback, a pinned model version, recalibration against outcomes, and strict parsing before it is acted on ([`src/decision/guard.js`](src/decision/guard.js)).
 
@@ -144,7 +144,7 @@ A System One model in a payment path is a dependency with its own failure modes.
 | **F19** `jev-latest` moves to a weaker model | $170.9 | $101.7 | 81% |
 | Version pinned | $171.7 | $96.8 | 83% |
 | **F20** Planted text reaches the state | $170.6 | $106.8 | 82% |
-| Untrusted text kept out of the state | $171.7 | $96.8 | 83% |
+| The agent's note kept out of the state | $171.7 | $96.8 | 83% |
 
 Differences of a few dollars are within the noise of the simulation. F19 is not hypothetical: the `jev-latest` alias already resolves to `jev-1.14.0`, released a month after launch, and this repo's first client pinned a model id that would have rejected every real answer.
 
@@ -281,6 +281,7 @@ Micro-settlement is a hold. Within my prior range for unattended volume elastici
 - Jev was measured on 234 synthetic payments that I wrote and labelled, not on a gateway's real disputes. The borderline labels are mine and some are arguable. 72 borderline cases is a small sample: the AUC of 0.966 carries an uncertainty of a few points.
 - The simulator replays Jev's measured behaviour statistically. It does not call Jev for each simulated payment.
 - Only one of the two Nouls could be scored. Every test payment was authorised, so `unauthorised` has no positive cases here.
+- The model judges the item as the caller describes it. Nothing checks the description, and no figure here prices a false one ([#15](https://github.com/brunohart/agent-commerce/issues/15)).
 - Only the Noul primitive is used. Choice, Score and Box are untested here, as are images in the state.
 - Latency was measured from a cloud build environment, not from a gateway's own network.
 - The receipt has no standing with any card network, regulator or standards body.

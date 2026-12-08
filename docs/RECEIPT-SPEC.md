@@ -57,7 +57,7 @@ Step 1 shows the gateway issued it. Step 2 shows it existed at the time. Step 3 
 ## What a receipt does not prove
 
 - That the model was right. It proves what the model said and that the gateway acted on it.
-- That the state was true. A gateway can only attest to facts it derived or verified itself, which is why the reference pipeline keeps agent-supplied and merchant-supplied text out of the state.
+- That the state was true. A gateway can only attest to facts it derived or verified itself. The reference pipeline keeps the agent's free-text note out of the state for that reason. It does not yet do the same for the item description: the caller writes it and the gateway checks it against nothing. A receipt proves that the gateway asked about that description. It does not prove what was sold ([#15](https://github.com/brunohart/agent-commerce/issues/15)).
 - That the mandate reflects what the human wanted. It proves which mandate was presented.
 
 ## Open questions
@@ -67,3 +67,10 @@ Step 1 shows the gateway issued it. Step 2 shows it existed at the time. Step 3 
 - Key rotation and revocation for gateway signing keys.
 - A consistency proof between successive roots, so a log cannot be forked. Not implemented.
 - Whether declines should be disclosed to the agent's operator.
+- How the state and the receipt record who described the item, and what the gateway checked the description against ([#15](https://github.com/brunohart/agent-commerce/issues/15)).
+
+## Changes
+
+**Draft 0.1**
+
+- 9 December 2026. Corrected "What a receipt does not prove". The text said the reference pipeline keeps agent-supplied and merchant-supplied text out of the state. It keeps the agent's note out, and sends the item description as the caller wrote it. The format is unchanged, and a receipt issued before this correction still verifies.

@@ -22,6 +22,7 @@ Option 2, with a hard boundary around it.
 - **The gateway decides.** `src/gateway/risk.js` computes the expected value of approving, challenging and declining and picks the largest.
 - **Rules stay rules.** Signature, cap, budget, expiry, idempotency and the ledger are deterministic and run before the model is asked. Nothing the model says can override them.
 - **Only gateway-derived facts go in the state.** Text written by the agent or the merchant is left out.
+  - *Correction, 9 December 2026.* The code does not do this for the item description. The caller writes it, the gateway does not check it, and it is sent ([#15](https://github.com/brunohart/agent-commerce/issues/15)). The decision is unchanged. The implementation falls short of it.
 - **Every answer passes a guard** before it is acted on: deadline with fallback to the static rule, pinned version, recalibration, strict parsing.
 
 ## Why not ask for the action
