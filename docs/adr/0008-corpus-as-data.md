@@ -1,6 +1,6 @@
 # 0008. The case corpus is data
 
-**Status:** proposed
+**Status:** accepted
 
 ## Context
 
