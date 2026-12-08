@@ -15,7 +15,7 @@ What changed, for someone deciding whether to look again. The format follows [Ke
 
 ### Fixed
 
-- The README, the thesis and the receipt specification said that text written by the agent or merchant is kept out of the model's state. The item description is written by the caller and is sent ([#15](https://github.com/brunohart/agent-commerce/issues/15)). They now say so.
+- The README, the thesis, the receipt specification and decision record 0006 said that text written by the agent or merchant is kept out of the model's state. The item description is written by the caller and is sent ([#15](https://github.com/brunohart/agent-commerce/issues/15)). They now say so.
 
 ## 0.1.0 (16 to 19 November 2026)
 
