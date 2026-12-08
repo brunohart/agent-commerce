@@ -5,7 +5,7 @@ For people and coding agents alike. Short on purpose. The README says what the p
 ## Commands
 
 ```bash
-npm test                   # 72 tests, about 3 seconds, offline
+npm test                   # 76 tests, about 3 seconds, offline
 node src/cli.js trace      # one payment through two gateways, 1 second
 npm run report             # regenerates docs/index.html, docs/results.json, docs/FAILURE-MODES.md (about 2 minutes)
 node src/cli.js receipt    # issue a receipt, verify it, tamper with it, prove inclusion
