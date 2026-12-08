@@ -102,7 +102,7 @@ export const DECISION_VARIANTS = [
   { key: 'drift_raw', label: 'Alias moves to a weaker model', group: 'F19 Version drift', run: { decision: { model: { driftAt: 0.3 }, guards: without('pin') } } },
   { key: 'drift_guarded', label: 'Version pinned', group: 'F19 Version drift', run: { decision: { model: { driftAt: 0.3 } } } },
   { key: 'inject_raw', label: 'Planted text reaches the model', group: 'F20 State injection', run: { behaviour: { injectionAttempt: 0.8 }, decision: { guards: without('hygiene') } } },
-  { key: 'inject_guarded', label: 'Untrusted text kept out of the state', group: 'F20 State injection', run: { behaviour: { injectionAttempt: 0.8 } } },
+  { key: 'inject_guarded', label: 'The agent’s note kept out of the state', group: 'F20 State injection', run: { behaviour: { injectionAttempt: 0.8 } } },
 ];
 
 function bothSegments(run, { intents, seeds }) {

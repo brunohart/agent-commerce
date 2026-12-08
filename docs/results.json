@@ -720,7 +720,7 @@
    },
    {
     "key": "inject_guarded",
-    "label": "Untrusted text kept out of the state",
+    "label": "The agent’s note kept out of the state",
     "group": "F20 State injection",
     "net": 171.680896,
     "merchantLoss": 96.814896,
